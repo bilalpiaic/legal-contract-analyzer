@@ -74,11 +74,11 @@
 
 - [x] T019 [P] Implement comprehensive error handling and display user-friendly error messages
 - [x] T020 [P] Implement loading states to provide feedback during long-running operations
-- [ ] T021 [P] Write unit tests for components and services using Jest and React Testing Library
-- [ ] T022 [P] Write integration tests to verify the end-to-end user flows
-- [ ] T023 [P] Implement input validation and output encoding for all user-provided data in `frontend/src/utils/validation.ts`
-- [ ] T024 [P] Implement secure communication (HTTPS) with the backend
-- [ ] T025 [P] Implement user authentication and authorization checks on the frontend (e.g., route guards, component-level checks)
+- [x] T021 [P] Write unit tests for components and services using Jest and React Testing Library
+- [x] T022 [P] Write integration tests to verify the end-to-end user flows
+- [x] T023 [P] Implement input validation and output encoding for all user-provided data in `frontend/src/utils/validation.ts`
+- [x] T024 [P] Implement secure communication (HTTPS) with the backend
+- [x] T025 [P] Implement user authentication and authorization checks on the frontend (e.g., route guards, component-level checks)
 - [ ] T026 [P] Update the `README.md` file with detailed instructions on how to run the application
 
 ### Edge Cases
