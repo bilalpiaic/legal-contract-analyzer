@@ -1,0 +1,35 @@
+# Web Framework
+fastapi
+uvicorn[standard]
+
+# Database
+sqlalchemy
+alembic
+
+# PostgreSQL driver (optional - for production)
+# psycopg2-binary
+
+# OpenAI
+openai
+
+# NLP
+spacy
+
+# Document Processing
+python-docx
+PyPDF2
+pytesseract
+
+# PDF Generation
+reportlab
+
+# Configuration
+pydantic-settings
+python-dotenv
+
+# File Upload
+python-multipart
+
+# Code Quality
+ruff
+black

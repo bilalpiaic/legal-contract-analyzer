@@ -1,0 +1,89 @@
+openapi: 3.0.0
+info:
+  title: Legal Contract Analyzer API
+  version: 1.0.0
+paths:
+  /documents:
+    post:
+      summary: Upload a new document
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              properties:
+                file:
+                  type: string
+                  format: binary
+      responses:
+        '201':
+          description: Document uploaded successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Document'
+  /documents/{id}/analysis:
+    post:
+      summary: Initiate an analysis on a document
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '202':
+          description: Analysis initiated successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Analysis'
+    get:
+      summary: Get the analysis results for a document
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Analysis results
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Analysis'
+components:
+  schemas:
+    Document:
+      type: object
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        type:
+          type: string
+        size:
+          type: number
+        uploadedAt:
+          type: string
+          format: date-time
+    Analysis:
+      type: object
+      properties:
+        id:
+          type: string
+        documentId:
+          type: string
+        status:
+          type: string
+        results:
+          type: object
+        createdAt:
+          type: string
+          format: date-time
+        completedAt:
+          type: string
+          format: date-time

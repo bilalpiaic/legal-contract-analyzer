@@ -1,0 +1,103 @@
+openapi: 3.0.0
+info:
+  title: Legal Contract Analyzer API
+  version: 1.0.0
+paths:
+  /contracts:
+    post:
+      summary: Upload a new contract for analysis.
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              properties:
+                file:
+                  type: string
+                  format: binary
+      responses:
+        '202':
+          description: The contract has been accepted for processing.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  contract_id:
+                    type: string
+                    format: uuid
+  /contracts/{contract_id}:
+    get:
+      summary: Get the analysis results for a contract.
+      parameters:
+        - name: contract_id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: The analysis results.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id:
+                    type: string
+                    format: uuid
+                  status:
+                    type: string
+                  key_terms:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        term_type:
+                          type: string
+                        value:
+                          type: string
+                  unusual_clauses:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        clause_text:
+                          type: string
+                        explanation:
+                          type: string
+                  potential_issues:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        issue_type:
+                          type: string
+                        description:
+                          type: string
+                        severity_level:
+                          type: string
+        '404':
+          description: The contract was not found.
+  /contracts/{contract_id}/report:
+    get:
+      summary: Download the summary report for a contract.
+      parameters:
+        - name: contract_id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: The summary report in PDF format.
+          content:
+            application/pdf:
+              schema:
+                type: string
+                format: binary
+        '404':
+          description: The contract was not found.
