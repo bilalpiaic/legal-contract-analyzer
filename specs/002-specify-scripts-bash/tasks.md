@@ -79,7 +79,7 @@
 - [x] T023 [P] Implement input validation and output encoding for all user-provided data in `frontend/src/utils/validation.ts`
 - [x] T024 [P] Implement secure communication (HTTPS) with the backend
 - [x] T025 [P] Implement user authentication and authorization checks on the frontend (e.g., route guards, component-level checks)
-- [ ] T026 [P] Update the `README.md` file with detailed instructions on how to run the application
+- [x] T026 [P] Update the `README.md` file with detailed instructions on how to run the application
 
 ### Edge Cases
 
